@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Laundry - Order Laundry Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Gaya CSS Anda tetap sama, tidak ada perubahan */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f8f0 0%, #e0f7e0 100%);
+            color: #2e8b57;
+            margin: 0;
+            padding: 0;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="%2332cd32" opacity="0.8"/><circle cx="12" cy="12" r="5" fill="white"/></svg>'), auto;
+        }
+        header {
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="leaves" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="2" fill="%23ffffff" opacity="0.3"/><path d="M5 5 Q10 0 15 5 Q20 10 15 15 Q10 20 5 15 Q0 10 5 5" fill="%23ffffff" opacity="0.2"/></pattern></defs><rect width="100" height="100" fill="url(%23leaves)"/></svg>');
+            z-index: 1;
+        }
+        header h1, header p {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .pricing-table {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .pricing-table h3 {
+            text-align: center;
+            color: #228b22;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #e0f7e0;
+        }
+        th {
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background: #f9fff9;
+        }
+        tr:hover {
+            background: #e0f7e0;
+            transition: background 0.3s ease;
+        }
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .container::before {
+            content: '🌿';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        .container::after {
+            content: '🌱';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 2rem;
+            opacity: 0.5;
+        }
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #228b22;
+        }
+        input, select, textarea {
+            padding: 12px;
+            border: 2px solid #32cd32;
+            border-radius: 8px;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #228b22;
+            outline: none;
+            box-shadow: 0 0 5px rgba(50, 205, 50, 0.5);
+        }
+        button {
+            padding: 12px;
+            background: linear-gradient(135deg, #32cd32 0%, #228b22 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #228b22 0%, #006400 100%);
+            transform: scale(1.05);
+        }
+        .total-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #228b22;
+            margin-top: 10px;
+        }
+        .contact {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .contact a {
+            color: #32cd32;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 18px;
+            transition: color 0.3s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        .contact a:hover {
+            color: #228b22;
+            text-decoration: underline;
+            transform: scale(1.1);
+        }
+        .contact a i {
+            margin-right: 8px;
+            font-size: 20px;
+        }
+        footer {
+            background: linear-gradient(135deg, #228b22 0%, #006400 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="waves" patternUnits="userSpaceOnUse" width="20" height="20"><path d="M0 10 Q5 0 10 10 Q15 20 20 10 V20 H0 Z" fill="%23ffffff" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23waves)"/></svg>');
+            z-index: 1;
+        }
+        footer p {
+            position: relative;
+            z-index: 2;
+            margin: 0;
+        }
+        @media (max-width: 768px) {
+            form {
+                grid-template-columns: 1fr;
+            }
+            .full-width {
+                grid-column: span 1;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+            table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Green Laundry</h1>
+        <p>Layanan Laundry Cepat, Bersih, dan Ramah Lingkungan</p>
+    </header>
+
+    <!-- Tabel Harga Layanan yang Menarik -->
+    <div class="pricing-table">
+        <h3>Daftar Harga Layanan Kami</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Jenis Layanan</th>
+                    <th>Harga per kg</th>
+                    <th>Estimasi Waktu</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><i class="fas fa-tshirt"></i> Cuci Kering</td>
+                    <td>Rp5.000</td>
+                    <td>1-2 Hari</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-iron"></i> Cuci Setrika</td>
+                    <td>Rp7.000</td>
+                    <td>2-3 Hari</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-spray-can"></i> Dry Cleaning</td>
+                    <td>Rp10.000</td>
+                    <td>3-5 Hari</td>
+                </tr>
+                <tr>
+                    <td><i class="fas fa-carpet"></i> Cuci Karpet</td>
+                    <td>Rp15.000</td>
+                    <td>5-7 Hari</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="container">
+        <h2 class="text-center mb-4">Order Laundry Sekarang</h2>
+        <form id="laundryForm" action="http://localhost:3000/submit-order" method="POST">  <!-- Tambahan: action dan method untuk kirim ke backend -->
+            <div>
+                <label for="name">Nama Lengkap:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div>
+                <label for="phone">Nomor Telepon:</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="full-width">
+                <label for="address">Alamat:</label>
+                <textarea id="address" name="address" rows="3" required></textarea>
+            </div>
+            <div>
+                <label for="service">Jenis Layanan:</label>
+                <select id="service" name="service" required>
+                    <option value="">Pilih Layanan</option>
+                    <option value="cuci-kering" data-price="5000">Cuci Kering (Rp5.000/kg)</option>
+                    <option value="cuci-setrika" data-price="7000">Cuci Setrika (Rp7.000/kg)</option>
+                    <option value="dry-cleaning" data-price="10000">Dry Cleaning (Rp10.000/kg)</option>
+                    <option value="karpet" data-price="15000">Cuci Karpet (Rp15.000/kg)</option>
+                </select>
+            </div>
+            <div>
+                <label for="weight">Berat Laundry (kg):</label>
+                <input type="number" id="weight" name="weight" min="1" required>
+            </div>
+            <div class="full-width">
+                <label for="notes">Catatan Tambahan:</label>
+                <textarea id="notes" name="notes" rows="3"></textarea>
+            </div>
+            <div class="full-width">
+                <p class="total-price">Total Harga: Rp<span id="total">0</span></p>
+            </div>
+            <div class="full-width d-flex justify-content-between">
+                <button type="button" onclick="resetForm()">Reset</button>
+                <button type="submit">Kirim Orderan</button>
+            </div>
+        </form>
+        <div class="contact">
+            <p>Hubungi Kami:</p>
+            <a href="https://wa.me/6281250525043" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a> |
+            <a href="https://instagram.com/jallstillturu" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Green Laundry. Semua hak dilindungi. Ramah lingkungan untuk masa depan yang lebih hijau!</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const serviceSelect = document.getElementById('service');
+        const weightInput = document.getElementById('weight');
+        const totalSpan = document.getElementById('total');
+        const form = document.getElementById('laundryForm');
+
+        function calculateTotal() {
+            const selectedOption = serviceSelect.options[serviceSelect.selectedIndex];
+            const pricePerKg = selectedOption.getAttribute('data-price') || 0;
+            const weight = weightInput.value || 0;
+            const total = pricePerKg * weight;
+            totalSpan.textContent = total.toLocaleString('id-ID');
+        }
+
+        serviceSelect.addEventListener('change', calculateTotal);
+        weightInput.addEventListener('input', calculateTotal);
+
+        // Modifikasi: Hapus event listener submit default, biarkan form kirim ke backend
+        // form.addEventListener('submit', function(event) { ... }); // Dihapus agar form POST ke backend
+
+        function resetForm() {
+            form.reset();
+            totalSpan.textContent = '0';
+        }
+    </script>
+</body>
+</html>
